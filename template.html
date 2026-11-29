@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>OFA-AFO · Leadership Dojo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f0c29;--night:#1b1446;--indigo:#2b1f6b;--sakura:#ff7eb6;--sakura2:#ffb3d1;--neon:#4de3ff;--sun:#ff4d4d;--gold:#ffd166;--paper:#fff8f0;--muted:#b9b3e0;--card:#231a58;--line:#000;--ok:#3ddc97}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;color:var(--paper);min-height:100vh;background:radial-gradient(circle at 80% -10%,#ff4d4d55 0 18%,transparent 19%),radial-gradient(ellipse at top,#3a2a8a 0%,var(--night) 45%,var(--ink) 100%);background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background:repeating-conic-gradient(from 0deg at 50% 120%,#fff 0 2deg,transparent 2deg 9deg)}
+.petal{position:fixed;top:-20px;width:12px;height:12px;background:var(--sakura2);border-radius:12px 0 12px 0;opacity:.8;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(80px) rotate(540deg)}}
+h1,h2,.manga{font-family:'Bangers',Impact,sans-serif;letter-spacing:1.5px}
+.wrap{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:16px}
+button{font-family:inherit;cursor:pointer}
+.btn{border:3px solid var(--line);background:var(--sakura);color:var(--ink);font-weight:800;padding:10px 16px;border-radius:10px;box-shadow:4px 4px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.alt{background:var(--neon)}.btn.gold{background:var(--gold)}.btn.ghost{background:transparent;color:var(--paper);border-color:var(--muted);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{font-family:inherit;font-size:15px;width:100%;padding:11px 12px;border-radius:10px;border:3px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--line);padding:16px;position:relative}
+.panel.paper{background:var(--paper);color:var(--ink)}
+.kanji{position:absolute;right:12px;top:6px;font-size:44px;opacity:.13;font-weight:800;pointer-events:none}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.logo{font-size:56px;line-height:1;text-align:center;color:var(--paper);text-shadow:4px 4px 0 var(--sun),8px 8px 0 var(--line)}
+.sub{text-align:center;color:var(--sakura2);font-weight:700;margin:6px 0 18px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--indigo)}
+.err{color:var(--sun);font-weight:700;font-size:14px;min-height:20px;margin-top:6px}
+.link{background:none;border:none;color:var(--indigo);text-decoration:underline;font-weight:700;font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+header .logo{font-size:34px;text-align:left;text-shadow:3px 3px 0 var(--sun),5px 5px 0 var(--line)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:10px;scrollbar-width:none}
+nav button{flex:0 0 auto;border:3px solid var(--line);background:var(--indigo);color:var(--paper);font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:3px 3px 0 var(--line)}
+nav button.on{background:var(--sakura);color:var(--ink)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stat{text-align:center}.stat .n{font-family:'Bangers';font-size:40px;color:var(--gold);text-shadow:3px 3px 0 var(--line)}.stat .l{font-size:13px;color:var(--muted);font-weight:700}
+.bar{height:16px;border:3px solid var(--line);border-radius:999px;background:var(--ink);overflow:hidden;margin-top:8px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--sakura),var(--gold));transition:width .4s}
+.bubble{background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:14px 16px;position:relative;font-weight:700;margin-top:10px}
+.bubble::after{content:"";position:absolute;left:28px;bottom:-14px;border:12px solid transparent;border-top-color:var(--line)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 200px}.tools select{flex:1 1 160px}
+.q{margin-bottom:12px;padding:14px 14px 12px}.q .top{display:flex;gap:10px;align-items:flex-start}
+.q .txt{flex:1;font-weight:800;font-size:16px;line-height:1.35;cursor:pointer}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:2px solid var(--line);background:var(--neon);color:var(--ink);margin-bottom:6px}
+.tag.custom{background:var(--gold)}.tag.lead{background:var(--sakura)}
+.ico{border:none;background:none;font-size:20px;line-height:1;padding:2px}
+.ans{display:none;margin-top:10px;border-top:2px dashed var(--muted);padding-top:10px}.q.open .ans{display:block}
+.ans ul{padding-left:20px;line-height:1.55}.ans li{margin-bottom:4px}
+.tip{margin-top:8px;font-size:14px;background:#ffffff14;border-left:4px solid var(--gold);padding:8px 10px;border-radius:6px;line-height:1.5}
+.ans textarea{margin-top:10px;min-height:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mastered{outline:3px solid var(--gold);outline-offset:-3px}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.flash .bigq{font-size:21px;font-weight:800;line-height:1.4;margin:10px 0}
+.flash ul{text-align:left;max-width:640px;margin:10px auto;padding-left:20px;line-height:1.55}
+.empty{text-align:center;color:var(--muted);padding:30px;font-weight:700}
+.about h2{font-size:40px;color:var(--sakura);text-shadow:3px 3px 0 var(--line)}.about p{margin:8px 0;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--ink);border:3px solid var(--line);padding:10px 18px;border-radius:12px;font-weight:800;box-shadow:4px 4px 0 var(--line);z-index:99;display:none}
+.hidden{display:none!important}
+.rank{display:inline-block;background:var(--sun);color:var(--paper);border:3px solid var(--line);padding:4px 12px;border-radius:8px;font-family:'Bangers';font-size:22px;letter-spacing:1px;box-shadow:3px 3px 0 var(--line)}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.modal .panel{width:100%;max-width:460px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0 10px}
+/* quiz */
+.qz-q{font-size:19px;font-weight:800;line-height:1.4;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:3px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;padding:12px 14px;border-radius:12px;margin-bottom:10px;box-shadow:3px 3px 0 var(--line);line-height:1.4}
+.opt .k{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--indigo);color:var(--paper);text-align:center;line-height:26px;margin-right:10px;font-family:'Bangers';font-size:16px}
+.opt.right{background:var(--ok)}.opt.wrong{background:var(--sun);color:var(--paper)}.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.prog{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--muted)}
+.big{font-family:'Bangers';font-size:64px;text-align:center;color:var(--gold);text-shadow:4px 4px 0 var(--line);line-height:1}
+.rev{border-top:2px dashed var(--muted);padding:10px 0;font-size:14px;line-height:1.45}
+.rev .ok{color:var(--ok);font-weight:800}.rev .no{color:var(--sun);font-weight:800}
+.week{display:flex;gap:6px;margin-top:10px}.week div{flex:1;text-align:center;border:3px solid var(--line);border-radius:10px;padding:6px 0;font-weight:800;font-size:12px;background:var(--ink);color:var(--muted)}
+.week div.done{background:var(--ok);color:var(--ink)}.week div.today{outline:3px solid var(--gold)}
+.catrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px;font-weight:700}.catrow .nm{flex:0 0 46%}.catrow .bar{flex:1;margin:0;height:14px}.catrow .pc{flex:0 0 44px;text-align:right}
+.sess{border-top:2px dashed var(--muted);padding:10px 0}.sess summary{cursor:pointer;font-weight:800;list-style:none}
+.lnk{display:block;padding:12px 14px;border:3px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;margin-bottom:10px;box-shadow:3px 3px 0 var(--line)}
+.lnk b{display:block;font-size:15px}.lnk span{font-size:13px;color:#444}
+.cl h3{font-family:'Bangers';font-size:24px;color:var(--gold);letter-spacing:1px;margin-top:14px}.cl ul{padding-left:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<section id="login"><div style="width:100%;max-width:400px">
+<div class="logo manga">OFA·AFO</div><div class="sub">リーダーの道 · The Leader's Path</div>
+<div class="panel paper"><span class="kanji" style="color:#000">道</span>
+<div class="field"><label>User ID</label><input id="uid" autocomplete="username"></div>
+<div class="field"><label>Password</label><input id="pwd" type="password" autocomplete="current-password"></div>
+<button class="btn" style="width:100%" onclick="doLogin()">ENTER THE DOJO ⚔</button>
+<div class="err" id="lerr"></div>
+<div style="text-align:center;margin-top:4px"><button class="link" onclick="openM('mReset')">Forgot password?</button></div>
+</div></div></section>
+
+<section id="app" class="hidden"><div class="wrap">
+<header><div class="logo manga">OFA·AFO</div>
+<div style="display:flex;gap:8px;align-items:center"><span class="rank" id="rankBadge">KŌHAI</span><button class="btn ghost" onclick="logout()">Logout</button></div></header>
+<nav id="nav">
+<button data-v="home" class="on">🏯 Dojo</button>
+<button data-v="quiz">🎯 Quiz</button>
+<button data-v="rec">📜 Records</button>
+<button data-v="lead">🗡 Study: Leadership</button>
+<button data-v="ciso">🛡 Study: CISO</button>
+<button data-v="train">⚡ Flashcards</button>
+<button data-v="saved">⭐ Saved</button>
+<button data-v="links">🔗 Links</button>
+<button data-v="add">✍ Add</button>
+<button data-v="about">ℹ About</button>
+</nav>
+
+<div id="v-home">
+<div class="panel" style="margin-bottom:14px"><span class="kanji">将</span>
+<h2 style="font-size:30px;color:var(--sakura)">Welcome back, Sensei Ridz</h2><div class="bubble" id="quote"></div></div>
+<div class="panel" style="margin-bottom:14px"><span class="kanji">週</span>
+<h2 style="font-size:26px;color:var(--gold)">Weekly Mission</h2>
+<p style="font-weight:700" id="weekTxt"></p><div class="week" id="weekDots"></div>
+<div class="row"><button class="btn" onclick="quickQuiz('both')">⚔ Start a 20-question round</button></div></div>
+<div class="grid" style="margin-bottom:14px">
+<div class="panel stat"><div class="n" id="sLead">–</div><div class="l">LEADERSHIP ACCURACY</div></div>
+<div class="panel stat"><div class="n" id="sCiso">–</div><div class="l">CISO ACCURACY</div></div>
+<div class="panel stat"><div class="n" id="sXP">0</div><div class="l">XP</div></div>
+<div class="panel stat"><div class="n" id="sStreak">0</div><div class="l">WEEK STREAK (2+)</div></div></div>
+<div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Progress to <span id="nextRank"></span></span><span id="pct">0%</span></div><div class="bar"><div id="xpBar" style="width:0%"></div></div></div>
+<div class="panel"><span class="kanji">今日</span><h2 style="font-size:26px;color:var(--gold)">Daily Reflection</h2>
+<p style="color:var(--muted);font-size:14px;margin-bottom:6px">Answer this out loud in 2 minutes, then check the key points.</p><div id="daily"></div></div>
+</div>
+
+<div id="v-quiz" class="hidden">
+<div id="qzSetup" class="panel"><span class="kanji">試</span>
+<h2 style="font-size:28px;color:var(--sakura)">Choose your battle</h2>
+<div class="grid" style="margin-top:10px">
+<div><label style="font-weight:800;font-size:13px">Bank</label><select id="qBank" onchange="fillCats()"><option value="both">Both (half each)</option><option value="lead">Leadership</option><option value="ciso">CISO / Cybersecurity</option></select></div>
+<div><label style="font-weight:800;font-size:13px">Questions</label><select id="qLen"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+<div><label style="font-weight:800;font-size:13px">Topic</label><select id="qCat"></select></div>
+<div><label style="font-weight:800;font-size:13px">Mode</label><select id="qMode"><option value="new">Fresh first (unseen questions)</option><option value="weak">Weak spots (answered wrong)</option><option value="rand">Fully random</option></select></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="startQuiz()">⚔ Begin</button></div>
+<p style="color:var(--muted);font-size:13px;margin-top:10px" id="bankInfo"></p>
+</div>
+<div id="qzRun" class="panel hidden"></div>
+</div>
+
+<div id="v-rec" class="hidden"></div>
+<div id="v-lead" class="hidden"></div>
+<div id="v-ciso" class="hidden"></div>
+<div id="v-train" class="hidden">
+<div class="tools"><select id="tBank"><option value="all">All banks</option><option value="lead">Leadership</option><option value="ciso">CISO</option></select>
+<select id="tMode"><option value="all">All questions</option><option value="new">Not mastered yet</option><option value="saved">Saved only</option></select>
+<button class="btn alt" onclick="nextCard()">New card ⚡</button></div>
+<div class="panel flash" id="flash"></div></div>
+<div id="v-saved" class="hidden"></div>
+<div id="v-links" class="hidden"></div>
+
+<div id="v-add" class="hidden">
+<div class="panel paper"><h2 style="font-size:26px;color:var(--indigo)">Add your own study question</h2>
+<div class="field" style="margin-top:8px"><label>Bank</label><select id="aBank"><option value="lead">Leadership</option><option value="ciso">CISO</option></select></div>
+<div class="field"><label>Category</label><input id="aCat" placeholder="e.g. Board & Stakeholders"></div>
+<div class="field"><label>Question</label><textarea id="aQ"></textarea></div>
+<div class="field"><label>Key points (one per line)</label><textarea id="aP"></textarea></div>
+<button class="btn" onclick="addQ()">Save question</button></div>
+<div class="panel" style="margin-top:14px"><h2 style="font-size:22px;color:var(--neon)">Backup</h2>
+<p style="font-size:14px;color:var(--muted);margin:6px 0 10px">Quiz records, notes, links and your own questions are kept only in this browser. Export a backup now and then.</p>
+<div class="row"><button class="btn gold" onclick="exportData()">Export JSON</button>
+<label class="btn alt" style="display:inline-block">Import JSON<input type="file" accept=".json" class="hidden" onchange="importData(event)"></label>
+<button class="btn ghost" onclick="openM('mChange')">Change password</button></div></div>
+</div>
+
+<div id="v-about" class="hidden"><div class="panel about"><span class="kanji">和</span>
+<h2>About OFA-AFO</h2>
+<p><b>One For All · All For One.</b> A personal dojo for sharpening leadership and CISO thinking.</p>
+<p>App done by <b>MohdRiduan</b> · Dec-26 · Version <b>1.2</b></p>
+<div class="cl"><h3>Changelog</h3>
+<p><b>v1.2 · Dec-26 · Added choices</b></p>
+<ul><li>New multiple-choice Quiz: __NLEAD__ Leadership and __NCISO__ CISO/cybersecurity questions, each with an explanation</li>
+<li>Quiz modes: fresh questions first, weak spots, or fully random; filter by topic; 10 to 50 questions per round</li>
+<li>Every round is scored and saved, with each answer you chose</li>
+<li>Records tab: accuracy by bank and topic, coverage, round history and answer review</li>
+<li>Weekly Mission: target 2–3 rounds a week, with a week streak</li>
+<li>Links tab with leadership and cybersecurity news and blogs, plus your own links</li>
+<li>Scores and XP from v1.1 reset; notes, saved questions and your own questions kept</li></ul>
+<p><b>v1.1 · Dec-26</b></p>
+<ul><li>First release: login, Leadership and CISO study banks with key points, flashcards, saved questions, notes and ranks</li></ul></div>
+</div></div>
+<footer>OFA-AFO v1.2 · by MohdRiduan · Dec-26</footer>
+</div></section>
+
+<div class="modal hidden" id="mReset"><div class="panel paper"><h2 style="font-size:26px;color:var(--indigo)">Password reset</h2>
+<p style="margin:8px 0;font-size:14px">Password resets are handled by the account owner at <b>rid.learn@gmail.com</b>. Send a reset request and the owner will follow up.</p>
+<div class="row"><button class="btn alt" onclick="sendReset()">Send reset request ✉</button><button class="btn ghost" style="color:var(--ink);border-color:var(--ink)" onclick="closeM('mReset')">Close</button></div>
+<div class="err" id="rErr"></div></div></div>
+<div class="modal hidden" id="mChange"><div class="panel paper"><h2 style="font-size:26px;color:var(--indigo)">Change password</h2>
+<div class="field" style="margin-top:8px"><label>Current password</label><input id="cOld" type="password"></div>
+<div class="field"><label>New password (min 8 chars)</label><input id="cNew" type="password"></div>
+<div class="row"><button class="btn" onclick="changePwd()">Update</button><button class="btn ghost" style="color:var(--ink);border-color:var(--ink)" onclick="closeM('mChange')">Cancel</button></div>
+<div class="err" id="cErr"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_VER='1.2';
+/* ===== AUTH ===== */
+const USER_HASH='0fe1f6b49df8f6728f58670840d138d62aff67ca2df0093b6d74b1ac204f5c8d';
+const DEFAULT_PWD_HASH='952b4352ad5def16d9fd447e9d71a9eda6dc81569b3fce51a17a531d7f4eb987';
+const RESET_EMAIL='rid.learn@gmail.com';
+const LS={get(k,d){try{const v=localStorage.getItem('ofa_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ofa_'+k,JSON.stringify(v))}catch(e){}}};
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const pwdHash=()=>LS.get('pwd',DEFAULT_PWD_HASH);
+let fails=0,lockUntil=0;
+async function doLogin(){const e=document.getElementById('lerr');if(Date.now()<lockUntil){e.textContent='Too many attempts. Wait 30 seconds.';return}
+const u=await sha(document.getElementById('uid').value.trim()),p=await sha(document.getElementById('pwd').value);
+if(u===USER_HASH&&p===pwdHash()){fails=0;try{sessionStorage.setItem('ofa_s','1')}catch(x){}enter()}else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0}e.textContent='Wrong User ID or password.'}}
+document.getElementById('pwd').addEventListener('keydown',ev=>{if(ev.key==='Enter')doLogin()});
+function logout(){try{sessionStorage.removeItem('ofa_s')}catch(x){}location.reload()}
+function openM(id){document.getElementById(id).classList.remove('hidden')}
+function closeM(id){document.getElementById(id).classList.add('hidden')}
+function sendReset(){const body=encodeURIComponent('OFA-AFO password reset requested on '+new Date().toLocaleString()+'.\n\nUser ID: '+(document.getElementById('uid').value||'(not entered)'));
+location.href='mailto:'+RESET_EMAIL+'?subject='+encodeURIComponent('OFA-AFO password reset request')+'&body='+body;document.getElementById('rErr').textContent='Your mail app opened. Send the email to complete the request.'}
+async function changePwd(){const err=document.getElementById('cErr'),n=document.getElementById('cNew').value;
+if(await sha(document.getElementById('cOld').value)!==pwdHash()){err.textContent='Current password is wrong.';return}
+if(n.length<8){err.textContent='At least 8 characters.';return}LS.set('pwd',await sha(n));closeM('mChange');toast('Password updated ✔')}
+
+/* ===== DATA ===== */
+__STUDY__
+const BANKS=BANK.map((b,i)=>({id:'b'+i,bank:b[0],cat:b[1],q:b[2],pts:b[3],tip:b[4]}));
+const CATS=__CATS__;
+const MCQ=__MCQ__.map(r=>({id:r[0],bank:r[1],cat:CATS[r[2]],q:r[3],o:r[4],a:r[5],x:r[6]}));
+const MCQI={};MCQ.forEach(m=>MCQI[m.id]=m);
+const QUOTES=['"A leader is one who knows the way, goes the way, and shows the way." — John C. Maxwell','Fall seven times, stand up eight. 七転び八起き','Train in peacetime so you stay calm in battle.','One For All, All For One: your team is your power.','The best defence is a team that practises together.','Clarity is kindness. Say what matters, simply.','Kaizen 改善: small improvements, every day.'];
+const RANKS=[['KŌHAI',0],['SENPAI',300],['SENSEI',900],['SHŌGUN',1800],['DAIMYŌ',3000]];
+const LINKS={lead:[
+['Harvard Business Review – Leadership','https://hbr.org/topic/subject/leadership','Research-based articles on leading people and organisations'],
+['MIT Sloan Management Review – Leadership','https://sloanreview.mit.edu/topic/leadership/','Evidence-led management and leadership insights'],
+['McKinsey – People & Organizational Performance','https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights','Insights on talent, culture and organisation design'],
+['Center for Creative Leadership – Articles','https://www.ccl.org/articles/','Practical leadership development guides'],
+['Knowledge at Wharton – Leadership','https://knowledge.wharton.upenn.edu/','Wharton faculty research and interviews'],
+['Gartner – Insights','https://www.gartner.com/en/insights','Executive research incl. CISO and IT leadership'],
+['Stanford GSB Insights','https://www.gsb.stanford.edu/insights','Ideas on leadership, management and strategy']],
+ciso:[
+['CSA Singapore – Alerts & Advisories','https://www.csa.gov.sg/alerts-and-advisories','SingCERT alerts, advisories and national updates'],
+['CISA – Known Exploited Vulnerabilities','https://www.cisa.gov/known-exploited-vulnerabilities-catalog','Vulnerabilities actively exploited in the wild'],
+['The Hacker News','https://thehackernews.com/','Daily cybersecurity news'],
+['BleepingComputer','https://www.bleepingcomputer.com/','Breaking news on ransomware, breaches and vulnerabilities'],
+['Krebs on Security','https://krebsonsecurity.com/','In-depth investigative security journalism'],
+['Dark Reading','https://www.darkreading.com/','Enterprise security news and analysis'],
+['SecurityWeek','https://www.securityweek.com/','Security industry news and CISO perspectives'],
+['SANS Internet Storm Center','https://isc.sans.edu/','Daily handler diaries on live threats'],
+['CSO Online','https://www.csoonline.com/','News and guidance for security leaders'],
+['Schneier on Security','https://www.schneier.com/','Bruce Schneier on security, policy and technology'],
+['MITRE ATT&CK','https://attack.mitre.org/','Adversary tactics and techniques knowledge base'],
+['MITRE ATLAS','https://atlas.mitre.org/','Threats to AI and machine learning systems'],
+['OWASP GenAI Security Project','https://genai.owasp.org/','OWASP Top 10 for LLM and GenAI security'],
+['NIST Cybersecurity Framework','https://www.nist.gov/cyberframework','CSF 2.0 resources'],
+['PDPC Singapore','https://www.pdpc.gov.sg/','PDPA guidance and enforcement decisions'],
+['MAS – Technology Risk','https://www.mas.gov.sg/','MAS regulations and guidelines incl. TRM']]};
+
+/* ===== STATE + v1.2 MIGRATION ===== */
+let state=LS.get('state',{m:{},s:{},n:{}});
+let custom=LS.get('custom',[]);
+let quiz=LS.get('quiz',{sessions:[]});
+let myLinks=LS.get('links',[]);
+if(LS.get('ver',null)!==APP_VER){state.m={};quiz={sessions:[]};LS.set('state',state);LS.set('quiz',quiz);LS.set('ver',APP_VER);setTimeout(()=>toast('Welcome to v1.2 – scores reset, fresh start ⚔'),800)}
+const all=()=>BANKS.concat(custom);
+const save=()=>{LS.set('state',state);LS.set('custom',custom);LS.set('quiz',quiz);LS.set('links',myLinks)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ===== STATS ===== */
+function answerLog(){const log={};quiz.sessions.forEach(s=>s.items.forEach(([id,ch])=>{const m=MCQI[id];if(!m)return;(log[id]=log[id]||[]).push({ok:ch===m.a,t:s.ts})}));return log}
+function accuracy(bank){let c=0,t=0;quiz.sessions.forEach(s=>s.items.forEach(([id,ch])=>{const m=MCQI[id];if(!m||(bank&&m.bank!==bank))return;t++;if(ch===m.a)c++}));return t?{c,t,p:Math.round(c/t*100)}:null}
+function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x.getTime()}
+function weekCount(ws){return quiz.sessions.filter(s=>weekStart(s.ts)===ws).length}
+function streak(){let ws=weekStart(Date.now()),n=0;if(weekCount(ws)<2)ws-=7*864e5;while(weekCount(ws)>=2){n++;ws=weekStart(ws-3*864e5)}return n}
+function xp(){let c=0;quiz.sessions.forEach(s=>s.items.forEach(([id,ch])=>{const m=MCQI[id];if(m&&ch===m.a)c++}));return c*5+quiz.sessions.length*20+Object.keys(state.m).filter(k=>state.m[k]).length*10}
+
+/* ===== UI ===== */
+function enter(){$('login').classList.add('hidden');$('app').classList.remove('hidden');fillCats();renderAll();petals()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+['home','quiz','rec','lead','ciso','train','saved','links','add','about'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
+if(v==='train'&&!$('flash').innerHTML)nextCard();if(v==='saved')renderSaved();if(v==='home')renderHome();if(v==='rec')renderRec();if(v==='links')renderLinks();window.scrollTo(0,0)}
+function renderAll(){renderHome();renderBank('lead');renderBank('ciso')}
+function renderHome(){
+const al=accuracy('lead'),ac=accuracy('ciso'),x=xp();
+$('sLead').textContent=al?al.p+'%':'–';$('sCiso').textContent=ac?ac.p+'%':'–';$('sXP').textContent=x;$('sStreak').textContent=streak();
+let r=0;RANKS.forEach((k,i)=>{if(x>=k[1])r=i});$('rankBadge').textContent=RANKS[r][0];const nx=RANKS[r+1];$('nextRank').textContent=nx?nx[0]:'MAX RANK';
+const p=nx?Math.round((x-RANKS[r][1])/(nx[1]-RANKS[r][1])*100):100;$('pct').textContent=p+'%';$('xpBar').style.width=p+'%';
+const ws=weekStart(Date.now()),wc=weekCount(ws);
+$('weekTxt').textContent=wc>=3?`Mission complete: ${wc} rounds this week. Outstanding, Sensei! 🏆`:wc===2?`2 rounds done this week. Target met. One more for a perfect week 🔥`:`${wc} of 2–3 rounds done this week. Keep your blade sharp!`;
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],today=(new Date().getDay()+6)%7;
+$('weekDots').innerHTML=days.map((d,i)=>{const t0=ws+i*864e5;const done=quiz.sessions.some(s=>s.ts>=t0&&s.ts<t0+864e5);return `<div class="${done?'done':''} ${i===today?'today':''}">${d}</div>`}).join('');
+const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate();$('quote').textContent=QUOTES[seed%QUOTES.length];const a=all();$('daily').innerHTML=card(a[seed%a.length]);}
+
+/* ===== QUIZ ===== */
+function fillCats(){const b=$('qBank').value;const cs=[...new Set(MCQ.filter(m=>b==='both'||m.bank===b).map(m=>m.cat))];
+$('qCat').innerHTML='<option value="">All topics</option>'+cs.map(c=>`<option>${esc(c)}</option>`).join('');
+const nl=MCQ.filter(m=>m.bank==='lead').length,nc=MCQ.filter(m=>m.bank==='ciso').length;$('bankInfo').textContent=`Question banks: ${nl} Leadership · ${nc} CISO / Cybersecurity.`}
+function quickQuiz(b){show('quiz');$('qBank').value=b;fillCats();$('qLen').value='20';$('qMode').value='new';startQuiz()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(pool,n,mode,log){
+if(mode==='weak'){const w=pool.filter(m=>log[m.id]&&!log[m.id][log[m.id].length-1].ok);return shuffle(w).slice(0,n)}
+if(mode==='rand')return shuffle(pool.slice()).slice(0,n);
+const unseen=shuffle(pool.filter(m=>!log[m.id])),seen=pool.filter(m=>log[m.id]).sort((a,b)=>log[a.id][log[a.id].length-1].t-log[b.id][log[b.id].length-1].t);
+return unseen.concat(seen).slice(0,n)}
+let Q=null;
+function startQuiz(){const b=$('qBank').value,n=+$('qLen').value,c=$('qCat').value,mode=$('qMode').value,log=answerLog();
+const pool=bk=>MCQ.filter(m=>m.bank===bk&&(!c||m.cat===c));let qs;
+if(b==='both'){const h=Math.ceil(n/2);qs=shuffle(pick(pool('lead'),h,mode,log).concat(pick(pool('ciso'),n-h,mode,log)))}else qs=shuffle(pick(pool(b),n,mode,log));
+if(!qs.length){toast(mode==='weak'?'No weak spots yet. Nice! Try another mode.':'No questions for this filter.');return}
+Q={bank:b,cat:c,qs,i:0,ch:[],start:Date.now()};$('qzSetup').classList.add('hidden');$('qzRun').classList.remove('hidden');drawQ()}
+function drawQ(){const m=Q.qs[Q.i],K='ABCD';
+$('qzRun').innerHTML=`<div class="prog"><span>Question ${Q.i+1} / ${Q.qs.length}</span><span>Score ${Q.ch.filter((c,i)=>c===Q.qs[i].a).length}</span></div>
+<div class="bar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div>
+<div style="margin-top:12px"><span class="tag ${m.bank==='lead'?'lead':''}">${m.bank==='lead'?'LEADERSHIP':'CISO'} · ${esc(m.cat)}</span></div>
+<div class="qz-q">${esc(m.q)}</div>
+${m.o.map((o,j)=>`<button class="opt" id="op${j}" onclick="choose(${j})"><span class="k">${K[j]}</span>${esc(o)}</button>`).join('')}
+<div id="qzFb"></div>
+<div class="row"><button class="btn ghost" onclick="quitQuiz()">Quit round</button></div>`;window.scrollTo(0,0)}
+function choose(j){const m=Q.qs[Q.i];if(Q.ch.length>Q.i)return;Q.ch.push(j);
+m.o.forEach((_,k)=>{const b=$('op'+k);b.disabled=true;if(k===m.a)b.classList.add('right');else if(k===j)b.classList.add('wrong');else b.classList.add('dim')});
+const ok=j===m.a,last=Q.i===Q.qs.length-1;
+$('qzFb').innerHTML=`<div class="tip" style="margin:4px 0 6px"><b>${ok?'✔ Correct!':'✘ Not quite.'}</b> ${esc(m.x)}</div>
+<div class="row"><button class="btn ${last?'gold':''}" onclick="${last?'finishQuiz()':'nextQ()'}">${last?'See results 🏆':'Next ➜'}</button></div>`}
+function nextQ(){Q.i++;drawQ()}
+function quitQuiz(){if(Q.ch.length&&confirm('Save the questions you have answered so far as a round?')){Q.qs=Q.qs.slice(0,Q.ch.length);finishQuiz();return}Q=null;$('qzRun').classList.add('hidden');$('qzSetup').classList.remove('hidden')}
+function finishQuiz(){const items=Q.qs.map((m,i)=>[m.id,Q.ch[i]]),score=items.filter(([id,c])=>c===MCQI[id].a).length;
+const s={ts:Date.now(),bank:Q.bank,cat:Q.cat||'',n:items.length,score,secs:Math.round((Date.now()-Q.start)/1000),items};quiz.sessions.push(s);save();
+const pc=Math.round(score/items.length*100),wc=weekCount(weekStart(Date.now()));
+const verdict=pc>=90?'Legendary! 伝説':pc>=75?'Strong blade, Sensei!':pc>=50?'Solid. Keep training.':'Every master was once a beginner.';
+let split='';if(Q.bank==='both'){const part=b=>{const it=items.filter(([id])=>MCQI[id].bank===b);const c=it.filter(([id,ch])=>ch===MCQI[id].a).length;return `${c}/${it.length}`};split=`<p style="text-align:center;font-weight:800">Leadership ${part('lead')} · CISO ${part('ciso')}</p>`}
+$('qzRun').innerHTML=`<div class="big">${score} / ${items.length}</div><p style="text-align:center;font-weight:800;font-size:20px;margin:6px 0">${pc}% · ${verdict}</p>${split}
+<p style="text-align:center;color:var(--muted);font-weight:700">+${score*5+20} XP · Round ${wc} this week${wc>=2?' · weekly target met ✔':''}</p>
+<div class="row" style="justify-content:center"><button class="btn" onclick="againQuiz()">Another round ⚔</button><button class="btn alt" onclick="show('rec')">View records</button></div>
+<h2 style="font-size:22px;color:var(--gold);margin-top:16px">Your answers</h2>${reviewHtml(items)}`;Q=null;renderHome()}
+function againQuiz(){$('qzRun').classList.add('hidden');$('qzSetup').classList.remove('hidden')}
+function reviewHtml(items){const K='ABCD';return items.map(([id,c],i)=>{const m=MCQI[id];if(!m)return '';const ok=c===m.a;
+return `<div class="rev"><b>${i+1}. ${esc(m.q)}</b><br>${ok?`<span class="ok">✔ ${K[c]}. ${esc(m.o[c])}</span>`:`<span class="no">✘ You chose ${c==null?'nothing':K[c]+'. '+esc(m.o[c])}</span><br><span class="ok">✔ ${K[m.a]}. ${esc(m.o[m.a])}</span>`}<div style="color:var(--muted);margin-top:4px">${esc(m.x)}</div></div>`}).join('')}
+
+/* ===== RECORDS ===== */
+function renderRec(){const el=$('v-rec');if(!quiz.sessions.length){el.innerHTML='<div class="panel empty">No rounds yet. Go to 🎯 Quiz and take your first round!</div>';return}
+const log=answerLog(),al=accuracy('lead'),ac=accuracy('ciso'),tot=accuracy();
+const cov=b=>{const ids=MCQ.filter(m=>m.bank===b);return `${ids.filter(m=>log[m.id]).length}/${ids.length}`};
+const cat={};quiz.sessions.forEach(s=>s.items.forEach(([id,ch])=>{const m=MCQI[id];if(!m)return;const k=(m.bank==='lead'?'L · ':'C · ')+m.cat;cat[k]=cat[k]||{c:0,t:0};cat[k].t++;if(ch===m.a)cat[k].c++}));
+const cats=Object.entries(cat).map(([k,v])=>[k,Math.round(v.c/v.t*100),v.t]).sort((a,b)=>a[1]-b[1]);
+const weeks=[];let ws=weekStart(Date.now());for(let i=0;i<8;i++){weeks.unshift([ws,weekCount(ws)]);ws=weekStart(ws-3*864e5)}
+const bl={both:'Both',lead:'Leadership',ciso:'CISO'};
+el.innerHTML=`<div class="grid" style="margin-bottom:14px">
+<div class="panel stat"><div class="n">${quiz.sessions.length}</div><div class="l">ROUNDS PLAYED</div></div>
+<div class="panel stat"><div class="n">${tot?tot.p+'%':'–'}</div><div class="l">OVERALL (${tot?tot.c+'/'+tot.t:0})</div></div>
+<div class="panel stat"><div class="n">${al?al.p+'%':'–'}</div><div class="l">LEADERSHIP · SEEN ${cov('lead')}</div></div>
+<div class="panel stat"><div class="n">${ac?ac.p+'%':'–'}</div><div class="l">CISO · SEEN ${cov('ciso')}</div></div></div>
+<div class="panel" style="margin-bottom:14px"><h2 style="font-size:22px;color:var(--gold)">Last 8 weeks (target 2–3 rounds)</h2>
+${weeks.map(([w,c])=>`<div class="catrow"><span class="nm">${new Date(w).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span><div class="bar"><div style="width:${Math.min(c,3)/3*100}%;background:${c>=2?'var(--ok)':'linear-gradient(90deg,var(--sakura),var(--gold))'}"></div></div><span class="pc">${c}</span></div>`).join('')}</div>
+<div class="panel" style="margin-bottom:14px"><h2 style="font-size:22px;color:var(--neon)">Topics, weakest first</h2>
+${cats.map(([k,p,t])=>`<div class="catrow"><span class="nm">${esc(k)}</span><div class="bar"><div style="width:${p}%"></div></div><span class="pc">${p}%</span></div>`).join('')}
+<p style="font-size:13px;color:var(--muted);margin-top:6px">Tip: use Quiz → Weak spots, or filter by your weakest topic.</p></div>
+<div class="panel"><h2 style="font-size:22px;color:var(--sakura)">Round history</h2>
+${quiz.sessions.slice().reverse().map(s=>`<details class="sess"><summary>${new Date(s.ts).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${bl[s.bank]}${s.cat?' · '+esc(s.cat):''} · <span style="color:var(--gold)">${s.score}/${s.n} (${Math.round(s.score/s.n*100)}%)</span></summary>${reviewHtml(s.items)}</details>`).join('')}
+<div class="row"><button class="btn ghost" onclick="clearRec()">Clear all records</button></div></div>`}
+function clearRec(){if(!confirm('Delete all quiz rounds and scores? This cannot be undone (export a backup first).'))return;quiz={sessions:[]};save();renderRec();renderHome();toast('Records cleared')}
+
+/* ===== LINKS ===== */
+function renderLinks(){const sec=(t,arr,col)=>`<div class="panel" style="margin-bottom:14px"><h2 style="font-size:24px;color:${col}">${t}</h2><div style="margin-top:10px">${arr.map(([n,u,d])=>`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><b>${esc(n)} ↗</b><span>${esc(d)}</span></a>`).join('')}</div></div>`;
+$('v-links').innerHTML=sec('🗡 Leadership',LINKS.lead,'var(--sakura)')+sec('🛡 Cybersecurity & CISO',LINKS.ciso,'var(--neon)')+
+`<div class="panel"><h2 style="font-size:24px;color:var(--gold)">⭐ My links</h2><div style="margin-top:10px">${myLinks.map((l,i)=>`<div style="display:flex;gap:8px;align-items:center"><a class="lnk" style="flex:1" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.n)} ↗</b><span>${esc(l.t)}</span></a><button class="ico" onclick="delLink(${i})">🗑</button></div>`).join('')||'<p style="color:var(--muted)">No links yet.</p>'}</div>
+<div class="grid" style="margin-top:10px"><input id="lN" placeholder="Name"><input id="lU" placeholder="https://..."><select id="lT"><option>Leadership</option><option>Cybersecurity</option></select></div>
+<div class="row"><button class="btn gold" onclick="addLink()">Add link</button></div></div>`}
+function addLink(){const n=$('lN').value.trim(),u=$('lU').value.trim();if(!n||!/^https?:\/\//i.test(u)){toast('Add a name and a link starting with https://');return}myLinks.push({n,u,t:$('lT').value});save();renderLinks();toast('Link saved 🔗')}
+function delLink(i){myLinks.splice(i,1);save();renderLinks()}
+
+/* ===== STUDY (v1.1) ===== */
+function card(x){return `<div class="panel q ${state.m[x.id]?'mastered':''}" id="c-${x.id}"><span class="tag ${x.custom?'custom':''}">${x.bank==='lead'?'LEADERSHIP':'CISO'} · ${esc(x.cat)}</span>
+<div class="top"><div class="txt" onclick="tog('${x.id}')">${esc(x.q)}</div><button class="ico" title="Save" onclick="star('${x.id}')">${state.s[x.id]?'⭐':'☆'}</button></div>
+<div class="ans"><b style="color:var(--sakura)">Key points</b><ul>${x.pts.map(p=>'<li>'+esc(p)+'</li>').join('')}</ul>${x.tip?`<div class="tip">💡 ${esc(x.tip)}</div>`:''}
+<textarea placeholder="My own answer / STAR story notes…" oninput="note('${x.id}',this.value)">${esc(state.n[x.id]||'')}</textarea>
+<div class="row"><button class="btn gold" onclick="mast('${x.id}')">${state.m[x.id]?'✔ Mastered':'Mark mastered'}</button>${x.custom?`<button class="btn ghost" onclick="delQ('${x.id}')">Delete</button>`:''}</div></div></div>`}
+function renderBank(bk){const el=$('v-'+bk),items=all().filter(x=>x.bank===bk),cats=[...new Set(items.map(x=>x.cat))];
+el.innerHTML=`<div class="tools"><input placeholder="Search study questions…" id="s-${bk}" oninput="filt('${bk}')"><select id="f-${bk}" onchange="filt('${bk}')"><option value="">All categories</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div id="l-${bk}"></div>`;filt(bk)}
+function filt(bk){const s=($('s-'+bk).value||'').toLowerCase(),c=$('f-'+bk).value;const items=all().filter(x=>x.bank===bk&&(!c||x.cat===c)&&(!s||(x.q+' '+x.pts.join(' ')).toLowerCase().includes(s)));$('l-'+bk).innerHTML=items.length?items.map(card).join(''):'<div class="empty">No questions match.</div>'}
+function renderSaved(){const it=all().filter(x=>state.s[x.id]);$('v-saved').innerHTML=it.length?it.map(card).join(''):'<div class="panel empty">No saved questions yet. Tap ☆ on any study question.</div>'}
+function tog(id){document.querySelectorAll('#c-'+id).forEach(e=>e.classList.toggle('open'))}
+function refresh(){const open=[...document.querySelectorAll('.q.open')].map(e=>e.id);renderAll();if(!$('v-saved').classList.contains('hidden'))renderSaved();open.forEach(o=>document.querySelectorAll('#'+o).forEach(e=>e.classList.add('open')))}
+function star(id){state.s[id]=!state.s[id];save();refresh()}
+function mast(id){state.m[id]=!state.m[id];save();if(state.m[id])toast('+10 XP ⚔');refresh()}
+let nt;function note(id,v){state.n[id]=v;clearTimeout(nt);nt=setTimeout(save,400)}
+let cur=null;
+function nextCard(){const b=$('tBank').value,m=$('tMode').value;let p=all().filter(x=>(b==='all'||x.bank===b)&&(m==='all'||(m==='new'&&!state.m[x.id])||(m==='saved'&&state.s[x.id])));const f=$('flash');
+if(!p.length){f.innerHTML='<div class="empty">No cards in this set. Change the filter.</div>';return}cur=p[Math.floor(Math.random()*p.length)];
+f.innerHTML=`<span class="tag" style="align-self:center">${cur.bank==='lead'?'LEADERSHIP':'CISO'} · ${esc(cur.cat)}</span><div class="bigq">${esc(cur.q)}</div><p style="color:var(--muted);font-size:14px">Think it through or say it out loud, then reveal.</p><div class="row" style="justify-content:center"><button class="btn" onclick="reveal()">Reveal key points</button></div><div id="rev"></div>`}
+function reveal(){$('rev').innerHTML=`<ul>${cur.pts.map(p=>'<li>'+esc(p)+'</li>').join('')}</ul>${cur.tip?`<div class="tip" style="max-width:640px;margin:0 auto">💡 ${esc(cur.tip)}</div>`:''}<div class="row" style="justify-content:center"><button class="btn gold" onclick="state.m[cur.id]=true;save();toast('+10 XP ⚔');renderAll();nextCard()">Got it ✔</button><button class="btn alt" onclick="state.s[cur.id]=true;save();renderAll();nextCard()">Review later ⭐</button></div>`}
+function addQ(){const q=$('aQ').value.trim(),pts=$('aP').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!q||!pts.length){toast('Add a question and at least one key point');return}
+custom.push({id:'c'+Date.now(),bank:$('aBank').value,cat:$('aCat').value.trim()||'My Questions',q,pts,tip:null,custom:true});save();renderAll();['aQ','aP','aCat'].forEach(i=>$(i).value='');toast('Question added ✍')}
+function delQ(id){if(!confirm('Delete this question?'))return;custom=custom.filter(x=>x.id!==id);save();refresh()}
+function exportData(){const blob=new Blob([JSON.stringify({v:APP_VER,state,custom,quiz,links:myLinks},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ofa-afo-backup-v1.2.json';a.click()}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.state)state=d.state;if(Array.isArray(d.custom))custom=d.custom;if(d.quiz&&Array.isArray(d.quiz.sessions))quiz=d.quiz;if(Array.isArray(d.links))myLinks=d.links;save();renderAll();toast('Backup restored ✔')}catch(x){toast('Invalid backup file')}};r.readAsText(f)}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function petals(){for(let i=0;i<14;i++){const p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(p)}}
+try{if(sessionStorage.getItem('ofa_s')==='1')enter()}catch(x){}
+</script>
+</body>
+</html>
