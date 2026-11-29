@@ -18,8 +18,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip app
-        run: mkdir _site && unzip -o ofa-afo.zip -d _site
+      - name: Prepare site
+        run: |
+          mkdir _site
+          if [ -f index.html ]; then cp index.html robots.txt _site/; else unzip -o ofa-afo.zip -d _site; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
